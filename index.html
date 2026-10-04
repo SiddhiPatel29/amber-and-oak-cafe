@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.0/css/all.min.css">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+</head>
+
+<body>
+
+    <!-- Skip link for keyboard users -->
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- ============ HEADER / NAVIGATION ============ -->
+    <header class="site-header" id="siteHeader">
+        <nav class="navbar" aria-label="Primary navigation">
+            <a href="#home" class="brand" aria-label="Amber and Oak Café, Home">
+                <span class="logo">
+                    <i class="fa-solid fa-mug-saucer" aria-hidden="true"></i>
+                    <span class="logo-steam" aria-hidden="true"></span>
+                </span>
+                <span class="brand-name">Amber<em>&amp;</em>Oak</span>
+            </a>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="nav-link is-active" data-nav>Home</a></li>
+                <li><a href="#menu" class="nav-link" data-nav>Menu</a></li>
+                <li><a href="#about" class="nav-link" data-nav>About</a></li>
+                <li><a href="#gallery" class="nav-link" data-nav>Gallery</a></li>
+                <li><a href="#testimonials" class="nav-link" data-nav>Testimonials</a></li>
+                <li><a href="#contact" class="nav-link" data-nav>Contact</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="btn btn-dark btn-sm ripple" id="reserveNavBtn" type="button">
+                    <i class="fa-regular fa-calendar-check" aria-hidden="true"></i>
+                    <span>Reservation</span>
+                </button>
+                <button class="hamburger" id="hamburgerBtn" type="button" aria-label="Open menu" aria-expanded="false"
+                    aria-controls="navLinks">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Mobile nav overlay -->
+    <div class="nav-overlay" id="navOverlay"></div>
+
+    <main class="main">
+
+        <!-- ============ HERO ============ -->
+        <section class="hero" id="home">
+            <div class="hero-beans" aria-hidden="true">
+                <svg class="bean bean-1" viewBox="0 0 100 60" xmlns="http://www.w3.org/2000/svg">
+                    <g transform="rotate(-24 50 30)">
+                        <ellipse cx="50" cy="30" rx="40" ry="27" fill="currentColor" />
+                        <path d="M50 6 C 41 17, 41 43, 50 54" stroke="var(--color-bg)" stroke-width="5" fill="none"
+                            stroke-linecap="round" />
+                    </g>
+                </svg>
+                <svg class="bean bean-2" viewBox="0 0 100 60" xmlns="http://www.w3.org/2000/svg">
+                    <g transform="rotate(22 50 30)">
+                        <ellipse cx="50" cy="30" rx="40" ry="27" fill="currentColor" />
+                        <path d="M50 6 C 41 17, 41 43, 50 54" stroke="var(--color-bg)" stroke-width="5" fill="none"
+                            stroke-linecap="round" />
+                    </g>
+                </svg>
+                <svg class="bean bean-3" viewBox="0 0 100 60" xmlns="http://www.w3.org/2000/svg">
+                    <g transform="rotate(-35 50 30)">
+                        <ellipse cx="50" cy="30" rx="40" ry="27" fill="currentColor" />
+                        <path d="M50 6 C 41 17, 41 43, 50 54" stroke="var(--color-bg)" stroke-width="5" fill="none"
+                            stroke-linecap="round" />
+                    </g>
+                </svg>
+                <svg class="bean bean-4" viewBox="0 0 100 60" xmlns="http://www.w3.org/2000/svg">
+                    <g transform="rotate(12 50 30)">
+                        <ellipse cx="50" cy="30" rx="40" ry="27" fill="currentColor" />
+                        <path d="M50 6 C 41 17, 41 43, 50 54" stroke="var(--color-bg)" stroke-width="5" fill="none"
+                            stroke-linecap="round" />
+                    </g>
+                </svg>
+                <svg class="bean bean-5" viewBox="0 0 100 60" xmlns="http://www.w3.org/2000/svg">
+                    <g transform="rotate(-10 50 30)">
+                        <ellipse cx="50" cy="30" rx="40" ry="27" fill="currentColor" />
+                        <path d="M50 6 C 41 17, 41 43, 50 54" stroke="var(--color-bg)" stroke-width="5" fill="none"
+                            stroke-linecap="round" />
+                    </g>
+                </svg>
+                <span class="bean-dot bean-dot-1"></span>
+                <span class="bean-dot bean-dot-2"></span>
+            </div>
+
+            <div class="hero-inner reveal" data-reveal>
+                <h1 class="hero-title">Crafted With Passion. <br>Brewed To Perfection.</h1>
+                <p class="hero-text">Step into Amber &amp; Oak, where every cup is pulled from freshly
+                    roasted,single-origin beans and every pastry is baked before sunrise. A warm corner of the city,
+                    made for slow mornings and long conversations.</p>
+                <div class="hero-buttons">
+                    <a href="#menu" class="btn btn-dark ripple">View Menu</a>
+                    <button class="btn btn-outline ripple" id="reserveHeroBtn" type="button">Reserve Table</button>
+                </div>
+            </div>
+
+            <div class="hero-visuals reveal" data-reveal data-reveal-delay="150">
+                <div class="hero-parallax" data-parallax>
+                    <img src="https://images.unsplash.com/photo-1453614512568-c4024d13c247?q=80&amp;w=1200&amp;auto=format&amp;fit=crop"
+                        alt="Baristas preparing drinks behind the counter at Amber and Oak Café" class="hero-img"
+                        loading="eager">
+                </div>
+                <figure class="hero-floating-card" aria-label="Customer rating summary">
+                    <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?q=80&amp;w=300&amp;auto=format&amp;fit=crop"
+                        alt="" loading="lazy">
+                    <figcaption>
+                        <div class="stars" aria-hidden="true">★★★★★</div>
+                        <strong>4.9</strong>
+                        <span>Trusted by 25,000+ Coffee Lovers</span>
+                    </figcaption>
+                </figure>
+            </div>
+
+            <a href="#menu" class="scroll-cue" aria-label="Scroll to featured menu">
+                <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+            </a>
+        </section>
+
+        <!-- ============ FEATURED MENU ============ -->
+        <section class="menu" id="menu">
+            <div class="container">
+                <p class="eyebrow eyebrow-center reveal" data-reveal>Handpicked For You</p>
+                <h2 class="section-title reveal" data-reveal>Featured Menu</h2>
+                <p class="section-desc reveal" data-reveal>Roasted weekly, served fresh daily - a small selection of
+                    what's brewing right now.</p>
+
+                <div class="menu-filters reveal" data-reveal role="tablist" aria-label="Menu categories">
+                    <button class="filter-btn is-active" role="tab" aria-selected="true" data-filter="all">All</button>
+                    <button class="filter-btn" role="tab" aria-selected="false" data-filter="coffee">Coffee</button>
+                    <button class="filter-btn" role="tab" aria-selected="false" data-filter="cold"> Cold Drinks</button>
+                    <button class="filter-btn" role="tab" aria-selected="false" data-filter="desserts">Desserts</button>
+                </div>
+
+                <div class="menu-grid" id="menuGrid">
+                    <p class="menu-loading">Loading menu...</p>
+                </div>
+                <p class="menu-empty" id="menuEmpty" hidden>No items in this category yet - check back soon.</p>
+            </div>
+        </section>
+
+        <!-- ============ FEATURES ============ -->
+        <section class="features" id="features">
+            <div class="container">
+                <h2 class="section-title reveal" data-reveal>Why Choose Us</h2>
+                <p class="section-desc reveal" data-reveal>Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                    Voluptatum, ex.</p>
+
+                <div class="features-grid">
+                    <div class="feature-card reveal-stagger">
+                        <span class="feature-icon"><i class="fa-solid fa-seedling" aria-hidden="true"></i></span>
+                        <h3 class="feature-title">Fresh Beans</h3>
+                        <p class="feature-desc">Roasted in small batches, every week, for peak flavour.</p>
+                    </div>
+                    <div class="feature-card reveal-stagger">
+                        <span class="feature-icon"><i class="fa-solid fa-hand-holding-heart"
+                                aria-hidden="true"></i></span>
+                        <h3 class="feature-title">Handmade Coffee</h3>
+                        <p class="feature-desc">Every cup is pulled and poured by hand, never automated.</p>
+                    </div>
+                    <div class="feature-card reveal-stagger">
+                        <span class="feature-icon"><i class="fa-solid fa-leaf" aria-hidden="true"></i></span>
+                        <h3 class="feature-title">Organic Ingredients</h3>
+                        <p class="feature-desc">Sourced from certified farms who share our standards.</p>
+                    </div>
+                    <div class="feature-card reveal-stagger">
+                        <span class="feature-icon"><i class="fa-solid fa-couch" aria-hidden="true"></i></span>
+                        <h3 class="feature-title">Cozy Atmosphere</h3>
+                        <p class="feature-desc">A warm, inviting room built for lingering conversations.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ ABOUT ============ -->
+        <section class="about" id="about">
+            <div class="container about-grid">
+                <div class="about-media reveal" data-reveal>
+                    <img src="assets/cafe.webp" alt="Warmly lit interior sitting area of Amber and Oak Café"
+                        loading="lazy">
+                </div>
+                <div class="about-content reveal" data-reveal data-reveal-delay="150">
+                    <p class="eyebrow ">About Us</p>
+                    <h2 class="section-title section-title-left">A Neighbourhood Café With A Family Story</h2>
+                    <p>What atarted as a single espresso cart has grown into a home for the neighbourhood - but the
+                        recipe hasn't changed: honest ingredients, patient roasting, and a seat for everyonr.</p>
+                    <ul class="about-list">
+                        <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i>Since 2010</li>
+                        <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i>Award Winning</li>
+                        <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i>Family Owned</li>
+                        <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i>Premium Coffee Beans</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- ============ STATISTICS ============ -->
+            <div class="stats container" id="stats">
+                <div class="stat-card reveal-stagger">
+                    <span class="stat-number" data-count="25" data-suffix="+">0</span>
+                    <span class="stat-label">Years</span>
+                </div>
+                <div class="stat-card reveal-stagger">
+                    <span class="stat-number" data-count="100" data-suffix="K+">0</span>
+                    <span class="stat-label">Customers</span>
+                </div>
+                <div class="stat-card reveal-stagger">
+                    <span class="stat-number" data-count="50" data-suffix="+">0</span>
+                    <span class="stat-label">Coffee Types</span>
+                </div>
+                <div class="stat-card reveal-stagger">
+                    <span class="stat-number" data-count="4.9" data-decimal="true">0</span>
+                    <span class="stat-label">Rating</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ GALLERY ============ -->
+        <section class="gallery" id="gallery">
+            <div class="container">
+                <p class="eyebrow eyebrow-center reveal" data-reveal>Take A Look Inside</p>
+                <h2 class="section-title reveal" data-reveal>Masonry Gallery</h2>
+
+                <div class="gallery-grid">
+                    <button class="gallery-item reveal-stagger" aria-label="View larger image: Coffee">
+                        <img src="assets/coffees.jpg" alt="Variety of coffees" loading="lazy">
+                        <span class="gallery-item-label">Coffee</span>
+                    </button>
+                    <button class="gallery-item reveal-stagger" aria-label="View larger image: Barista">
+                        <img src="assets/barista.avif" alt="Barista pouring latte art" loading="lazy">
+                        <span class="gallery-item-label">Barista</span>
+                    </button>
+                    <button class="gallery-item gallery-item-tall reveal-stagger"
+                        aria-label="View larger image: Outdoor Seating">
+                        <img src="assets/cafe-outdoor.jpg" alt="Outdoor Seating" loading="lazy">
+                        <span class="gallery-item-label">Outdoor Seating</span>
+                    </button>
+                    <button class="gallery-item reveal-stagger" aria-label="View larger image: Desserts">
+                        <img src="assets/desserts.jpeg" alt="slices of pastries" loading="lazy">
+                        <span class="gallery-item-label">Desserts</span>
+                    </button>
+                    <button class="gallery-item reveal-stagger" aria-label="View larger image: Brewing Process">
+                        <img src="assets/coffee-drinks.webp" alt="Brewing Cold Coffees" loading="lazy">
+                        <span class="gallery-item-label">Brewing Process</span>
+                    </button>
+                    <button class="gallery-item gallery-item-tall reveal-stagger"
+                        aria-label="View larger image: Breakfast">
+                        <img src="assets/pancakes.jpg" alt="Pancakes with fruits toping on a plate" loading="lazy">
+                        <span class="gallery-item-label">Breakfast</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ TESTIMONIALS ============ -->
+        <section class="testimonials" id="testimonials">
+            <div class="container">
+                <p class="eyebrow eyebrow-center">Kind Words</p>
+                <h2 class="section-title">Customer Testimonials</h2>
+
+                <div class="testimonials-slider">
+                    <div class="testimonials-track" id="testimonialsTrack">
+                        <article class="testimonials-card">
+                            <div class="stars">★★★★★</div>
+                            <p>"Amber &amp; Oak feels like a second living room. The cold brew is the best in the city
+                                and the staff remember my order."</p>
+                            <div class="testimonials-author">
+                                <img src="assets/woman2.jpg" alt="" loading="lazy">
+                                <div><strong>Naomi Reeves</strong><span>Regular Guest</span></div>
+                            </div>
+                        </article>
+                        <article class="testimonials-card">
+                            <div class="stars">★★★★★</div>
+                            <p>"Every pastry tastes homemade because it is. This is the only place I trust with my
+                                Saturday mornings."</p>
+                            <div class="testimonials-author">
+                                <img src="assets/man.jpg" alt="" loading="lazy">
+                                <div><strong>Adrian Noval</strong><span>Food Blogger</span></div>
+                            </div>
+                        </article>
+                        <article class="testimonials-card">
+                            <div class="stars">★★★★★</div>
+                            <p>"Booked the corner table for a client meeting — quiet, warm, and the espresso closed the
+                                deal for me."</p>
+                            <div class="testimonials-author">
+                                <img src="assets/woman1.jpg" alt="" loading="lazy">
+                                <div><strong>Priya Malhotra</strong><span>Local Entrepreneur</span></div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="testimonials-controls">
+                        <button class="slider-btn" id="testimonialPrev"><i class="fa-solid fa-arrow-left"></i></button>
+                        <div class="slider-dots" id="testimonialDots"></div>
+                        <button class="slider-btn" id="testimonialNext"><i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ RESERVATION CTA ============ -->
+        <section class="reservation-cta" id="reservation">
+            <div class="reservation-cta-bg"></div>
+            <div class="container reservation-cta-inner reveal" data-reveal>
+                <h2>Reserve Your Perfect Coffee Experience</h2>
+                <p>Save your favourite table for the next date, catch-up, or quiet work session.</p>
+                <button class="btn btn-frosted ripple" id="reserveCtaBtn" type="button">Book Now</button>
+            </div>
+        </section>
+
+        <!-- ============ CONTACT ============ -->
+        <section class="contact" id="contact">
+            <div class="container contact-grid">
+                <div class="contact-map reveal" data-reveal aria-hidden="true">
+                    <iframe title="Map showing Amber and Oak Café location"
+                        src="https://www.openstreetmap.org/export/embed.html?bbox=-0.13%2C51.50%2C-0.10%2C51.52&amp;layer=mapnik"
+                        loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+
+                <div class="contact-info reveal" data-reveal data-reveal-delay="100">
+                    <p class="eyebrow">Get In Touch</p>
+                    <h2 class="section-title section-title-left">Contact Section</h2>
+
+                    <ul class="contact-details">
+                        <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i> 42 Bright Street, Midtown,
+                            London.</li>
+                        <li><i class="fa-solid fa-phone" aria-hidden="true"></i> +1 (555) 234-0192</li>
+                        <li><i class="fa-solid fa-envelope" aria-hidden="true"></i> hello@amberandoak.cafe</li>
+                        <li><i class="fa-solid fa-clock" aria-hidden="true"></i> Mon-Sun · 7.00 AM - 9.00 PM</li>
+                    </ul>
+
+                    <form class="contact-form" id="contactForm" novalidate>
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label for="cf-name">Name</label>
+                                <input type="text" id="cf-name" name="name" autocomplete="name" required
+                                    aria-required="true">
+                                <span class="form-error" id="err-cf-name" role="alert"></span>
+                            </div>
+                            <div class="form-field">
+                                <label for="cf-email">Email</label>
+                                <input type="email" id="cf-email" name="email" autocomplete="email" required
+                                    aria-required="true">
+                                <span class="form-error" id="err-cf-email" role="alert"></span>
+                            </div>
+                        </div>
+                        <div class="form-field">
+                            <label for="cf-message">Message</label>
+                            <textarea name="message" id="cf-message" rows="4" required aria-required="true"></textarea>
+                            <span class="form-error" id="err-cf-message" role="alert"></span>
+                        </div>
+                        <button type="submit" class="btn btn-dark ripple">Send Message</button>
+                        <p class="form-success" id="contactSuccess" role="status" hidden> Thanks - your message has been
+                            sent!</p>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ INSTAGRAM FEED ============ -->
+        <section class="instagram" id="instagram">
+            <div class="container">
+                <p class="eyebrow eyebrow-center reveal" data-reveal>@amberandoak.cafe</p>
+                <h2 class="section-title reveal" data-reveal>Instagram Feed</h2>
+
+                <div class="instagram-grid">
+                    <a href="#" class="instagram-item reveal-stagger" aria-label="View post on Instagram">
+                        <img src="assets/coffee-brew.webp" alt="" loading="lazy">
+                    </a>
+                    <a href="#" class="instagram-item reveal-stagger" aria-label="View post on Instagram">
+                        <img src="assets/brownie.avif" alt="" loading="lazy">
+                    </a>
+                    <a href="#" class="instagram-item reveal-stagger" aria-label="View post on Instagram">
+                        <img src="assets/juice.jpg" alt="" loading="lazy">
+                    </a>
+                    <a href="#" class="instagram-item reveal-stagger" aria-label="View post on Instagram">
+                        <img src="assets/icecream-cake.jpg" alt="" loading="lazy">
+                    </a>
+                    <a href="#" class="instagram-item reveal-stagger" aria-label="View post on Instagram">
+                        <img src="assets/milkshake.jpg" alt="" loading="lazy">
+                    </a>
+                    <a href="#" class="instagram-item reveal-stagger" aria-label="View post on Instagram">
+                        <img src="assets/coffee-beans.jpg" alt="" loading="lazy">
+                    </a>
+                    <a href="#" class="instagram-item reveal-stagger" aria-label="View post on Instagram">
+                        <img src="assets/donuts.jpg" alt="" loading="lazy">
+                    </a>
+                    <a href="#" class="instagram-item reveal-stagger" aria-label="View post on Instagram">
+                        <img src="assets/waffles.webp" alt="" loading="lazy">
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a href="#home" class="brand logo-footer">
+                    <span class="logo"><i class="fa-solid fa-mug-saucer" aria-hidden="true"></i></span>
+                    <span class="brand-name">Amber<em>&amp;</em>Oak</span>
+                </a>
+                <p>A warm neighbourhood café serving handmade coffee and fresh bakes since 2010.</p>
+                <div class="social-icons">
+                    <a href="#" aria-label="View our Facebook page">
+                        <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+                    </a>
+                    <a href="#" aria-label="View our Instagram page">
+                        <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+                    </a>
+                    <a href="#" aria-label="View our Twitter page">
+                        <i class="fa-brands fa-twitter" aria-hidden="true"></i>
+                    </a>
+                    <a href="#" aria-label="View our Pinterest page">
+                        <i class="fa-brands fa-pinterest-p" aria-hidden="true"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#menu">Menu</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Opening Hours</h3>
+                <ul>
+                    <li>Mon - Fri: 7:00 AM - 9:00 PM</li>
+                    <li>Saturday: 8:00 AM - 10:00 PM</li>
+                    <li>Sunday: 8:00 AM - 6:00 PM</li>
+                </ul>
+            </div>
+
+            <div class="footer-col footer-col-newsletter">
+                <h3>Newsletter</h3>
+                <p>Get new menu drops and events in your inbox.</p>
+                <form action="" class="newsletter-form" id="newsletterForm" novalidate>
+                    <label for="nl-email" class="visually-hidden">Email address</label>
+                    <input type="email" name="nl-email" id="nl-email" placeholder="Email address" required
+                        aria-required="true">
+                    <button type="submit" class="btn btn-dark ripple" aria-label="Subscribe to newsletter"><i
+                            class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
+                    <span class="form-error" id="err-nl-email" role="alert"></span>
+                    <p class="form-success" id="newsletterSuccess" role="status" hidden>Subscribed! Welcome to the
+                        family.</p>
+                </form>
+
+                <div class="payment-icons" aria-label="Accepted payment methods">
+                    <i class="fa-brands fa-cc-visa" aria-hidden="true"></i>
+                    <i class="fa-brands fa-cc-mastercard" aria-hidden="true"></i>
+                    <i class="fa-brands fa-cc-paypal" aria-hidden="true"></i>
+                    <i class="fa-brands fa-cc-apple-pay" aria-hidden="true"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; <span id="year"></span> Amber &amp; Oak. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- ============ BACK TO TOP ============ -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top" type="button">
+        <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+    </button>
+
+    <!-- ============ RESERVATION MODAL ============ -->
+    <div class="modal" id="reservationModal" role="dialog" aria-modal="true" aria-labelledby="reservationModalTitle" hidden>
+        <div class="modal-overlay" data-close-modal></div>
+        <div class="modal-panel">
+            <button class="modal-close" id="modalCloseBtn" aria-label="Close reservation form"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+            <h2 id="reservationModalTitle">Reserve Your Table</h2>
+            <p>We'll hold your table for fifteen minutes past your reservation time.</p>
+            <form id="reservationForm" novalidate>
+                <div class="form-row">
+                    <div class="form-field">
+                        <label for="rf-name">Full Name</label>
+                        <input type="text" id="rf-name" name="name" required aria-required="true">
+                        <span class="form-error" id="err-rf-name" role="alert"></span>
+                    </div>
+                    <div class="form-field">
+                        <label for="rf-phone">Phone</label>
+                        <input type="tel" id="rf-phone" name="phone" required aria-required="true">
+                        <span class="form-error" id="err-rf-phone" role="alert"></span>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-field">
+                        <label for="rf-date">Date</label>
+                        <input type="date" id="rf-date" name="date" required aria-required="true">
+                        <span class="form-error" id="err-rf-date" role="alert"></span>
+                    </div>
+                    <div class="form-field">
+                        <label for="rf-time">Time</label>
+                        <input type="time" id="rf-time" name="time" required aria-required="true">
+                        <span class="form-error" id="err-rf-time" role="alert"></span>
+                    </div>
+                </div>
+                <div class="form-field">
+                    <label for="rf-guests">Guests</label>
+                    <select id="rf-guests" name="guests" required aria-required="true">
+                        <option value="">Select number of guests</option>
+                        <option>1 Guest</option>
+                        <option>2 Guests</option>
+                        <option>3 Guests</option>
+                        <option>4 Guests</option>
+                        <option>5+ Guests</option>
+                    </select>
+                    <span class="form-error" id="err-rf-guests" role="alert"></span>
+                </div>
+                <button type="submit" class="btn btn-dark ripple">Confirm Reservation</button>
+                <p class="form-success" id="reservationSuccess" role="status" hidden>Reservation confirmed — see you soon!</p>
+            </form>
+        </div>
+    </div>
+
+    <!-- ============ LIGHTBOX ============ -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Gallery image viewer" hidden>
+        <button class="lightbox-close" id="lightboxClose" aria-label="Close image viewer"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+        <button class="lightbox-nav lightbox-nav-prev" id="lightboxPrev" aria-label="Previous image"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+        <img src="" alt="" id="lightboxImg">
+        <button class="lightbox-nav lightbox-nav-next" id="lightboxNext" aria-label="Next image"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
