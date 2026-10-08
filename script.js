@@ -1,8 +1,3 @@
-/* ==========================================================================
-   AMBER & OAK CAFÉ — SCRIPT
-   Modular vanilla JS. Each feature lives in its own init function and is
-   called once from the bottom of the file once the DOM is ready.
-   ========================================================================== */
 'use strict';
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -27,9 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initFooterYear();
     loadMenuFromAPI();
 
-    /* ---------------------------------------------------------------------
-       1. Sticky navbar — adds blur/shadow class once the page scrolls down
-    --------------------------------------------------------------------- */
+    /* 1. Sticky navbar — adds blur/shadow class once the page scrolls down */
     function initStickyNavbar() {
         const header = document.getElementById('siteHeader');
         if (!header) return;
@@ -41,9 +34,7 @@ document.addEventListener('DOMContentLoaded', () => {
         window.addEventListener('scroll', toggle, { passive: true });
     }
 
-    /* ---------------------------------------------------------------------
-       2. Mobile navigation — hamburger toggle + overlay + escape/close
-    --------------------------------------------------------------------- */
+    /* 2. Mobile navigation — hamburger toggle + overlay + escape/close */
     function initMobileNav() {
         const hamburger = document.getElementById('hamburgerBtn');
         const navLinks = document.getElementById('navLinks');
@@ -82,9 +73,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    /* ---------------------------------------------------------------------
-       3. Active nav highlighting — tracks which section is in view
-    --------------------------------------------------------------------- */
+    /* 3. Active nav highlighting — tracks which section is in view */
     function initActiveNavHighlight() {
         const sections = document.querySelectorAll('main section[id]');
         const navLinkEls = document.querySelectorAll('.nav-link[data-nav]');
@@ -108,9 +97,7 @@ document.addEventListener('DOMContentLoaded', () => {
         sections.forEach(section => observer.observe(section));
     }
 
-    /* ---------------------------------------------------------------------
-       4. Smooth scrolling for in-page nav links
-    --------------------------------------------------------------------- */
+    /* 4. Smooth scrolling for in-page nav links */
     function initSmoothScroll() {
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', (e) => {
@@ -129,15 +116,11 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    /* ---------------------------------------------------------------------
-       5. Ripple effect for any element with the .ripple class
-    --------------------------------------------------------------------- */
+    /* 5. Ripple effect for any element with the .ripple class */
     function initRippleButtons() {
         document.querySelectorAll('.ripple').forEach(enableRipple);
     }
 
-    // Shared so loadMenuFromAPI() can attach the same effect to cards that
-    // don't exist yet when initRippleButtons() first runs.
     function enableRipple(btn) {
         btn.addEventListener('click', function (e) {
             if (prefersReducedMotion) return;
@@ -153,13 +136,10 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    /* ---------------------------------------------------------------------
-       6. Scroll reveal — IntersectionObserver toggles .is-visible
-          Handles both single [data-reveal] blocks and staggered groups
-    --------------------------------------------------------------------- */
+    /* 6. Scroll reveal — IntersectionObserver toggles .is-visible */
     function initScrollReveal() {
         const revealEls = document.querySelectorAll('[data-reveal]');
-        const staggerGroups = new Map(); // parent -> array of stagger children
+        const staggerGroups = new Map();
 
         document.querySelectorAll('.reveal-stagger').forEach(el => {
             const parent = el.parentElement;
@@ -200,9 +180,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    /* ---------------------------------------------------------------------
-       7. Animated statistic counters — count up once visible
-    --------------------------------------------------------------------- */
+    /* 7. Animated statistic counters — count up once visible */
     function initStatCounters() {
         const counters = document.querySelectorAll('.stat-number');
         if (!counters.length) return;
@@ -235,9 +213,7 @@ document.addEventListener('DOMContentLoaded', () => {
         counters.forEach(el => counterObserver.observe(el));
     }
 
-    /* ---------------------------------------------------------------------
-       8. Subtle parallax drift on the hero image while scrolling
-    --------------------------------------------------------------------- */
+    /* 8. Subtle parallax drift on the hero image while scrolling */
     function initParallaxHero() {
         const parallaxEl = document.querySelector('[data-parallax]');
         if (!parallaxEl || prefersReducedMotion) return;
@@ -259,9 +235,7 @@ document.addEventListener('DOMContentLoaded', () => {
         update();
     }
 
-    /* ---------------------------------------------------------------------
-       9. Menu category filter (All / Coffee / Cold Drinks / Desserts)
-    --------------------------------------------------------------------- */
+    /* 9. Menu category filter (All / Coffee / Cold Drinks / Desserts)*/
     function initMenuFilter() {
         const filterBtns = document.querySelectorAll('.filter-btn');
         const emptyMsg = document.getElementById('menuEmpty');
@@ -277,9 +251,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 btn.setAttribute('aria-selected', 'true');
 
                 const filter = btn.dataset.filter;
-                // Queried fresh on every click — the menu cards are now fetched from
-                // the API after page load, so a list captured once at startup would
-                // always be empty by the time this runs.
+                // Queried fresh on every click — the menu cards are now fetched from the API after page load, so a list captured once at startup would always be empty by the time this runs.
                 const cards = document.querySelectorAll('.menu-card');
                 let visibleCount = 0;
 
@@ -294,9 +266,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    /* ---------------------------------------------------------------------
-       10. Gallery lightbox — click a masonry image to view it larger
-    --------------------------------------------------------------------- */
+    /* 10. Gallery lightbox — click a masonry image to view it larger */
     function initGalleryLightbox() {
         const items = Array.from(document.querySelectorAll('.gallery-item'));
         const lightbox = document.getElementById('lightbox');
@@ -350,9 +320,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    /* ---------------------------------------------------------------------
-       11. Testimonial slider — autoplay + manual prev/next/dots
-    --------------------------------------------------------------------- */
+    /* 11. Testimonial slider — autoplay + manual prev/next/dots */
     function initTestimonialSlider() {
         const track = document.getElementById('testimonialsTrack');
         const dotsWrap = document.getElementById('testimonialDots');
@@ -415,9 +383,7 @@ document.addEventListener('DOMContentLoaded', () => {
         startAutoplay();
     }
 
-    /* ---------------------------------------------------------------------
-       12. Reservation modal — opens from three entry points, traps focus
-    --------------------------------------------------------------------- */
+    /* 12. Reservation modal — opens from three entry points, traps focus */
     function initReservationModal() {
         const modal = document.getElementById('reservationModal');
         const openTriggers = [
@@ -476,6 +442,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const form = document.getElementById('reservationForm');
         const successMsg = document.getElementById('reservationSuccess');
         if (!form) return;
+        const errorMsg = document.getElementById('reservationError');
 
         const validators = {
             'rf-name': (v) => v.trim().length >= 2 || 'Please enter your full name.',
@@ -485,8 +452,9 @@ document.addEventListener('DOMContentLoaded', () => {
             'rf-guests': (v) => v !== '' || 'Please select the number of guests.'
         };
 
-        form.addEventListener('submit', (e) => {
+        form.addEventListener('submit', async (e) => {
             e.preventDefault();
+            errorMsg.textContent = '';
             let isValid = true;
             Object.keys(validators).forEach(id => {
                 const field = document.getElementById(id);
@@ -495,24 +463,42 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (result !== true) isValid = false;
             });
 
-            if (isValid) {
+            if (!isValid) return;
+
+            const submitBtn = form.querySelector('button[type="submit"]');
+            submitBtn.disabled = true;
+
+            try {
+                await postJSON('/api/reservations', {
+                    name: document.getElementById('rf-name').value.trim(),
+                    phone: document.getElementById('rf-phone').value.trim(),
+                    date: document.getElementById('rf-date').value,
+                    time: document.getElementById('rf-time').value,
+                    guests: document.getElementById('rf-guests').value
+                });
+
                 successMsg.hidden = false;
                 form.reset();
                 setTimeout(() => {
                     successMsg.hidden = true;
                     closeModal();
                 }, 1800);
+            } catch (error) {
+                errorMsg.textContent = error.name === 'TypeError'
+                    ? "Couldn't reach the server. Please try again in a moment."
+                    : `Couldn't save your reservation: ${error.message}`;
+            } finally {
+                submitBtn.disabled = false;
             }
         });
     }
 
-    /* ---------------------------------------------------------------------
-       13. Contact form validation
-    --------------------------------------------------------------------- */
+    /* 13. Contact form validation */
     function initContactFormValidation() {
         const form = document.getElementById('contactForm');
         if (!form) return;
         const successMsg = document.getElementById('contactSuccess');
+        const errorMsg = document.getElementById('contactError');
 
         const validators = {
             'cf-name': (v) => v.trim().length >= 2 || 'Please enter your name.',
@@ -520,8 +506,9 @@ document.addEventListener('DOMContentLoaded', () => {
             'cf-message': (v) => v.trim().length >= 10 || 'Message should be at least 10 characters.'
         };
 
-        form.addEventListener('submit', (e) => {
+        form.addEventListener('submit', async (e) => {
             e.preventDefault();
+            errorMsg.textContent = '';
             let isValid = true;
             Object.keys(validators).forEach(id => {
                 const field = document.getElementById(id);
@@ -530,17 +517,32 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (result !== true) isValid = false;
             });
 
-            if (isValid) {
+            if (!isValid) return;
+
+            const submitBtn = form.querySelector('button[type="submit"]');
+            submitBtn.disabled = true;
+
+            try {
+                await postJSON('/api/contact', {
+                    name: document.getElementById('cf-name').value.trim(),
+                    email: document.getElementById('cf-email').value.trim(),
+                    message: document.getElementById('cf-message').value.trim()
+                });
+
                 successMsg.hidden = false;
                 form.reset();
                 setTimeout(() => { successMsg.hidden = true; }, 3500);
+            } catch (error) {
+                errorMsg.textContent = error.name === 'TypeError'
+                    ? "Couldn't reach the server. Please try again in a moment."
+                    : `Couldn't send your message: ${error.message}`;
+            } finally {
+                submitBtn.disabled = false;
             }
         });
     }
 
-    /* ---------------------------------------------------------------------
-       14. Newsletter subscription validation
-    --------------------------------------------------------------------- */
+    /* 14. Newsletter subscription validation */
     function initNewsletterValidation() {
         const form = document.getElementById('newsletterForm');
         if (!form) return;
@@ -564,9 +566,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    /* ---------------------------------------------------------------------
-       15. Back-to-top button
-    --------------------------------------------------------------------- */
+    /* 15. Back-to-top button */
     function initBackToTop() {
         const btn = document.getElementById('backToTop');
         if (!btn) return;
@@ -580,18 +580,13 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    /* ---------------------------------------------------------------------
-       16. Footer year
-    --------------------------------------------------------------------- */
+    /* 16. Footer year */
     function initFooterYear() {
         const yearEl = document.getElementById('year');
         if (yearEl) yearEl.textContent = new Date().getFullYear();
     }
 
-    /* ---------------------------------------------------------------------
-       17. Load the featured menu from the backend API (replaces the old
-           hardcoded HTML cards with real data fetched from MongoDB)
-    --------------------------------------------------------------------- */
+    /* 17. Load the featured menu from the backend API (replaces the old hardcoded HTML cards with real data fetched from MongoDB) */
     async function loadMenuFromAPI() {
         const grid = document.getElementById('menuGrid');
         if (!grid) return;
@@ -612,8 +607,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
             grid.innerHTML = items.map(buildMenuCardHTML).join('');
 
-            // The cards above didn't exist when initRippleButtons() ran earlier,
-            // so their "Add to order" buttons need the ripple effect attached now.
             grid.querySelectorAll('.ripple').forEach(enableRipple);
 
         } catch (error) {
@@ -627,29 +620,27 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function buildMenuCardHTML(item) {
         return `
-      <article class="menu-card" data-category="${item.category}">
-        <div class="menu-card-img">
-          <img src="${item.image}" alt="${item.name}" loading="lazy">
-        </div>
-        <div class="menu-card-body">
-          <div class="menu-card-head">
-            <h3>${item.name}</h3>
-            <span class="price">$${item.price.toFixed(2)}</span>
-          </div>
-          <p>${item.description || ''}</p>
-          <div class="menu-card-foot">
-            <span class="rating"><i class="fa-solid fa-star" aria-hidden="true"></i> ${item.rating}</span>
-            <button class="add-btn ripple" aria-label="Add ${item.name} to order">
-              <i class="fa-solid fa-plus" aria-hidden="true"></i>
-            </button>
-          </div>
-        </div>
-      </article>`;
+        <article class="menu-card" data-category="${item.category}">
+            <div class="menu-card-img">
+                <img src="${item.image}" alt="${item.name}" loading="lazy">
+            </div>
+            <div class="menu-card-body">
+                <div class="menu-card-head">
+                    <h3>${item.name}</h3>
+                    <span class="price">$${item.price.toFixed(2)}</span>
+                </div>
+                <p>${item.description || ''}</p>
+                <div class="menu-card-foot">
+                    <span class="rating"><i class="fa-solid fa-star" aria-hidden="true"></i> ${item.rating}</span>
+                    <button class="add-btn ripple" aria-label="Add ${item.name} to order">
+                        <i class="fa-solid fa-plus" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+        </article>`;
     }
 
-    /* ---------------------------------------------------------------------
-       Shared helpers
-    --------------------------------------------------------------------- */
+    /*  Shared helpers */
     function isValidEmail(value) {
         return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
     }
@@ -660,5 +651,20 @@ document.addEventListener('DOMContentLoaded', () => {
         if (errorEl) errorEl.textContent = message;
         if (wrapper) wrapper.classList.toggle('has-error', Boolean(message));
         field.setAttribute('aria-invalid', message ? 'true' : 'false');
+    }
+
+    async function postJSON(path, data) {
+        const response = await fetch(`${API_BASE_URL}${path}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+        });
+
+        if (!response.ok) {
+            const errorBody = await response.json().catch(() => ({}));
+            throw new Error(errorBody.error || `Server responded with status ${response.status}`);
+        }
+
+        return response.json();
     }
 });
