@@ -12,14 +12,4 @@ router.post('/', async (req, res) => {
   }
 });
 
-// GET /api/contact — list all messages (useful later for an admin view)
-router.get('/', async (req, res) => {
-  try {
-    const messages = await ContactMessage.find().sort({ createdAt: -1 });
-    res.json(messages);
-  } catch (error) {
-    res.status(500).json({ error: error.message });
-  }
-});
-
 module.exports = router;

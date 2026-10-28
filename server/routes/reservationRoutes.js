@@ -12,14 +12,4 @@ router.post('/', async (req, res) => {
   }
 });
 
-// GET /api/reservations — list all reservations (useful later for an admin view)
-router.get('/', async (req, res) => {
-  try {
-    const reservations = await Reservation.find().sort({ createdAt: -1 });
-    res.json(reservations);
-  } catch (error) {
-    res.status(500).json({ error: error.message });
-  }
-});
-
 module.exports = router;
