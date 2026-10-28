@@ -550,7 +550,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const errorEl = document.getElementById('err-nl-email');
         const successMsg = document.getElementById('newsletterSuccess');
 
-        form.addEventListener('submit', (e) => {
+        form.addEventListener('submit', async (e) => {
             e.preventDefault();
             if (!isValidEmail(emailField.value)) {
                 errorEl.textContent = 'Please enter a valid email address.';
@@ -560,9 +560,20 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             errorEl.textContent = '';
             emailField.removeAttribute('aria-invalid');
-            successMsg.hidden = false;
-            form.reset();
-            setTimeout(() => { successMsg.hidden = true; }, 3500);
+
+            const submitBtn = form.querySelector('button[type="submit"]');
+            submitBtn.disabled = true;
+
+            try {
+                await postJSON('/api/newsletter', { email: emailField.value.trim() });
+                successMsg.hidden = false;
+                form.reset();
+                setTimeout(() => { successMsg.hidden = true; }, 3500);
+            } catch (error) {
+                errorEl.textContent = error.name === 'TypeError' ? "Couldn't reach the server. Please try again in a moment." : error.message;
+            } finally {
+                submitBtn.disabled = false;
+            }
         });
     }
 
