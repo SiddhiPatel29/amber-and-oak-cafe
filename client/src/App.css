@@ -1,0 +1,4 @@
+/* Temporary: gives the placeholder sections enough height to scroll through. Delete this file once the real sections exist. */
+.placeholder-section {
+  min-height: 90vh;
+}

@@ -1,4 +1,16 @@
 import Navbar from './components/Navbar.jsx'
+import './App.css'
+
+// Temporary stand-in for sections we haven't rebuilt in React yet.
+function Placeholder({ id, title }) {
+  return (
+    <section id={id} className="placeholder-section">
+      <div className="container">
+        <h2>{title} coming soon</h2>
+      </div>
+    </section>
+  )
+}
 
 function App() {
   return (
@@ -10,11 +22,12 @@ function App() {
       <Navbar />
 
       <main id="main-content">
-        <section id="home">
-          <div className="container">
-            <h1>Hero section coming soon</h1>
-          </div>
-        </section>
+        <Placeholder id="home" title="Hero section" />
+        <Placeholder id="menu" title="Menu" />
+        <Placeholder id="about" title="About" />
+        <Placeholder id="gallery" title="Gallery" />
+        <Placeholder id="testimonials" title="Testimonials" />
+        <Placeholder id="contact" title="Contact" />
       </main>
     </>
   )

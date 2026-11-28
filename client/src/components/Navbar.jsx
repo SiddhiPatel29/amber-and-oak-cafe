@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import NavLink from './NavLink.jsx'
 
 const links = [
@@ -12,13 +12,61 @@ const links = [
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+  const [activeId, setActiveId] = useState('home')
 
   const closeMenu = () => setMenuOpen(false)
   const toggleMenu = () => setMenuOpen((open) => !open)
 
+  // Effect 1: blur the header once the page has been scrolled a little.
+  // Scrolling happens outside React, so we subscribe to it here.
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24)
+    onScroll() // set the right value immediately, in case the page loads already scrolled
+    window.addEventListener('scroll', onScroll, { passive: true })
+
+    return () => window.removeEventListener('scroll', onScroll) // cleanup
+  }, [])
+
+  // Effect 2: while the mobile menu is open, Escape closes it and the page
+  // behind it can't scroll. Re-runs whenever menuOpen changes.
+  useEffect(() => {
+    if (!menuOpen) return
+
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setMenuOpen(false)
+    }
+    document.addEventListener('keydown', onKeyDown)
+    document.body.style.overflow = 'hidden'
+
+    return () => {
+      document.removeEventListener('keydown', onKeyDown)
+      document.body.style.overflow = ''
+    }
+  }, [menuOpen])
+
+  // Effect 3: highlight the link for the section that's in the middle of the screen.
+  useEffect(() => {
+    const sections = links
+      .map((link) => document.getElementById(link.id))
+      .filter(Boolean)
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActiveId(entry.target.id)
+        })
+      },
+      { rootMargin: '-45% 0px -50% 0px', threshold: 0 },
+    )
+
+    sections.forEach((section) => observer.observe(section))
+    return () => observer.disconnect()
+  }, [])
+
   return (
     <>
-      <header className="site-header">
+      <header className={scrolled ? 'site-header is-scrolled' : 'site-header'}>
         <nav className="navbar" aria-label="Primary navigation">
           <a href="#home" className="brand" aria-label="Amber and Oak Café, Home">
             <span className="logo">
@@ -39,7 +87,7 @@ function Navbar() {
                 key={link.id}
                 href={`#${link.id}`}
                 label={link.label}
-                isActive={link.id === 'home'} // hard-coded for now; next chunk
+                isActive={link.id === activeId}
                 onClick={closeMenu}
               />
             ))}
