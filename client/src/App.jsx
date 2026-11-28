@@ -1,4 +1,5 @@
 import Navbar from './components/Navbar.jsx'
+import Hero from './components/Hero.jsx'
 import './App.css'
 
 // Temporary stand-in for sections we haven't rebuilt in React yet.
@@ -22,7 +23,7 @@ function App() {
       <Navbar />
 
       <main id="main-content">
-        <Placeholder id="home" title="Hero section" />
+        <Hero  />
         <Placeholder id="menu" title="Menu" />
         <Placeholder id="about" title="About" />
         <Placeholder id="gallery" title="Gallery" />
