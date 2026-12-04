@@ -2,6 +2,7 @@ import Navbar from './components/Navbar.jsx'
 import Hero from './components/Hero.jsx'
 import MenuSection from './components/MenuSection.jsx'
 import FeaturesSection from './components/FeaturesSection.jsx'
+import AboutSection from './components/AboutSection.jsx'
 import './App.css'
 
 // Temporary stand-in for sections we haven't rebuilt in React yet.
@@ -23,9 +24,10 @@ function App() {
       <Navbar />
 
       <main id="main-content">
-        <Hero  />
+        <Hero />
         <MenuSection />
         <FeaturesSection />
+        <AboutSection />
         <Placeholder id="gallery" title="Gallery" />
         <Placeholder id="testimonials" title="Testimonials" />
         <Placeholder id="contact" title="Contact" />
