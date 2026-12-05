@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 
-function shouldRevealImmediately() {
-    const reducedMotion =
-        window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
+export function shouldRevealImmediately() {
+    const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
     return reducedMotion || typeof IntersectionObserver === 'undefined'
 }
 

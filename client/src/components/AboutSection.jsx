@@ -1,4 +1,5 @@
 import Reveal from './Reveal.jsx'
+import StatsRow from './StatsRow.jsx'
 
 const highlights = [
     'Since 2010',
@@ -35,6 +36,8 @@ function AboutSection() {
                     </ul>
                 </Reveal>
             </div>
+
+            <StatsRow />
         </section>
     )
 }
