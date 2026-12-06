@@ -3,6 +3,7 @@ import Hero from './components/Hero.jsx'
 import MenuSection from './components/MenuSection.jsx'
 import FeaturesSection from './components/FeaturesSection.jsx'
 import AboutSection from './components/AboutSection.jsx'
+import GallerySection from './components/GallerySection.jsx'
 import './App.css'
 
 // Temporary stand-in for sections we haven't rebuilt in React yet.
@@ -28,7 +29,7 @@ function App() {
         <MenuSection />
         <FeaturesSection />
         <AboutSection />
-        <Placeholder id="gallery" title="Gallery" />
+        <GallerySection />
         <Placeholder id="testimonials" title="Testimonials" />
         <Placeholder id="contact" title="Contact" />
       </main>
