@@ -4,6 +4,7 @@ import MenuSection from './components/MenuSection.jsx'
 import FeaturesSection from './components/FeaturesSection.jsx'
 import AboutSection from './components/AboutSection.jsx'
 import GallerySection from './components/GallerySection.jsx'
+import TestimonialsSection from './components/TestimonialsSection.jsx'
 import './App.css'
 
 // Temporary stand-in for sections we haven't rebuilt in React yet.
@@ -30,7 +31,7 @@ function App() {
         <FeaturesSection />
         <AboutSection />
         <GallerySection />
-        <Placeholder id="testimonials" title="Testimonials" />
+        <TestimonialsSection />
         <Placeholder id="contact" title="Contact" />
       </main>
     </>
