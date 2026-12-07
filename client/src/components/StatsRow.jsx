@@ -33,4 +33,4 @@ function StatsRow() {
     )
 }
 
-export default StatsRow
+export default StatsRows

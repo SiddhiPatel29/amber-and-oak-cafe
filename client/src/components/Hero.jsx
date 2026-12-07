@@ -9,7 +9,7 @@ const beans = [
     { id: 5, rotate: -10 },
 ]
 
-function Hero() {
+function Hero({onReserve}) {
     const parallaxRef = useRef(null)
 
     useEffect(() => {
@@ -58,16 +58,16 @@ function Hero() {
                     Brewed To Perfection.
                 </h1>
                 <p className="hero-text">
-                    Step into Amber &amp; Oak, where every cup is pulled from freshly
-                    roasted, single-origin beans and every pastry is baked before
-                    sunrise. A warm corner of the city, made for slow mornings and long
-                    conversations.
+                    Step into Amber &amp; Oak, where every cup is pulled from freshly roasted, single-origin beans and every pastry is baked before sunrise. A warm corner of the city, made for slow mornings and long conversations.
                 </p>
                 <div className="hero-buttons">
                     <a href="#menu" className="btn btn-dark ripple">
                         View Menu
                     </a>
-                    <button className="btn btn-outline ripple" type="button">
+                    <button 
+                        className="btn btn-outline ripple" 
+                        type="button" 
+                        onClick={onReserve}>
                         Reserve Table
                     </button>
                 </div>

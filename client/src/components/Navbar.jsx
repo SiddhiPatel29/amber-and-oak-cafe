@@ -10,7 +10,7 @@ const links = [
   { id: 'contact', label: 'Contact' },
 ]
 
-function Navbar() {
+function Navbar({ onReserve }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [activeId, setActiveId] = useState('home')
@@ -94,7 +94,7 @@ function Navbar() {
           </ul>
 
           <div className="nav-actions">
-            <button className="btn btn-dark btn-sm ripple" type="button">
+            <button className="btn btn-dark btn-sm ripple" type="button" onClick={onReserve}>
               <i className="fa-regular fa-calendar-check" aria-hidden="true"></i>
               <span>Reservation</span>
             </button>
