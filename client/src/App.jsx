@@ -9,6 +9,7 @@ import TestimonialsSection from './components/TestimonialsSection.jsx'
 import ReservationCta from './components/ReservationCta.jsx'
 import ReservationModal from './components/ReservationModal.jsx'
 import ContactSection from './components/ContactSection.jsx'
+import InstagramSection from './components/InstagramSection.jsx'
 import './App.css'
 
 // Temporary stand-in for sections we haven't rebuilt in React yet.
@@ -43,6 +44,7 @@ function App() {
         <TestimonialsSection />
         <ReservationCta onBook={openReservation} />
         <ContactSection />
+        <InstagramSection />
       </main>
       {reservationOpen && <ReservationModal onClose={closeReservation} />}
     </>
