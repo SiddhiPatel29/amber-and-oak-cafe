@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useRipple } from './hooks/useRipple.js'
 import Navbar from './components/Navbar.jsx'
 import Hero from './components/Hero.jsx'
 import MenuSection from './components/MenuSection.jsx'
@@ -11,20 +12,10 @@ import ReservationModal from './components/ReservationModal.jsx'
 import ContactSection from './components/ContactSection.jsx'
 import InstagramSection from './components/InstagramSection.jsx'
 import Footer from './components/Footer.jsx'
-import './App.css'
-
-// Temporary stand-in for sections we haven't rebuilt in React yet.
-function Placeholder({ id, title }) {
-  return (
-    <section id={id} className="placeholder-section">
-      <div className="container">
-        <h2>{title} coming soon</h2>
-      </div>
-    </section>
-  )
-}
+import BackToTop from './components/BackToTop.jsx'
 
 function App() {
+  useRipple()
   // Three different buttons open the same modal, so the state lives here, in their closest common parent, and each button gets a function to use.
   const [reservationOpen, setReservationOpen] = useState(false)
   const openReservation = () => setReservationOpen(true)
@@ -49,6 +40,7 @@ function App() {
       </main>
 
       <Footer />
+      <BackToTop />
       {reservationOpen && <ReservationModal onClose={closeReservation} />}
     </>
   )

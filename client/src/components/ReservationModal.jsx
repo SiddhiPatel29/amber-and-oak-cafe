@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { postJSON } from '../api.js'
+import Field from './Field.jsx'
 
 const FOCUSABLE = 'a[href], button, input, select, textarea, [tabindex]:not([tabindex="-1"])'
 const getFocusable = (root) =>
@@ -22,28 +23,6 @@ function validate(values) {
     if (!values.time) errors.time = 'Please choose a time.'
     if (!values.guests) errors.guests = 'Please select the number of guests.'
     return errors
-}
-
-// label + control + error message, repeated five times in the form.
-function Field({ id, label, error, as: Control = 'input', children, ...controlProps }) {
-    return (
-        <div className={error ? 'form-field has-error' : 'form-field'}>
-            <label htmlFor={id}>{label}</label>
-            <Control
-                id={id}
-                required
-                aria-required="true"
-                aria-invalid={Boolean(error)}
-                aria-describedby={`${id}-error`}
-                {...controlProps}
-            >
-                {children}
-            </Control>
-            <span className="form-error" id={`${id}-error`} role="alert">
-                {error}
-            </span>
-        </div>
-    )
 }
 
 function ReservationModal({ onClose }) {
