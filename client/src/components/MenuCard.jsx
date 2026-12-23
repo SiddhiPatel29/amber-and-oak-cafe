@@ -15,13 +15,6 @@ function MenuCard({ item }) {
                     <span className="rating">
                         <i className="fa-solid fa-star" aria-hidden="true"></i> {item.rating}
                     </span>
-                    <button
-                        className="add-btn ripple"
-                        type="button"
-                        aria-label={`Add ${item.name} to order`}
-                    >
-                        <i className="fa-solid fa-plus" aria-hidden="true"></i>
-                    </button>
                 </div>
             </div>
         </article>

@@ -27,8 +27,7 @@ function FeaturesSection() {
                     Why Choose Us
                 </Reveal>
                 <Reveal as="p" className="section-desc">
-                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptatum,
-                    ex.
+                    Small-batch roasting, honest ingredients and a warm room: here is what we care about most.
                 </Reveal>
 
                 <div className="features-grid">

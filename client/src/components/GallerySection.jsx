@@ -26,7 +26,7 @@ function GallerySection() {
                     Take A Look Inside
                 </Reveal>
                 <Reveal as="h2" className="section-title">
-                    Masonry Gallery
+                    Our Gallery
                 </Reveal>
 
                 <div className="gallery-grid">

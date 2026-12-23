@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { postJSON } from '../api.js'
+import { siteInfo } from '../siteInfo.js'
 import Field from './Field.jsx'
 import Reveal from './Reveal.jsx'
 
@@ -80,20 +81,27 @@ function ContactSection() {
 
                     <ul className="contact-details">
                         <li>
-                            <i className="fa-solid fa-location-dot" aria-hidden="true"></i> 42
-                            Bright Street, Midtown, London.
+                            <i className="fa-solid fa-location-dot" aria-hidden="true"></i>
+                            <span>{siteInfo.address}</span>
                         </li>
                         <li>
-                            <i className="fa-solid fa-phone" aria-hidden="true"></i> +1 (555)
-                            234-0192
+                            <i className="fa-solid fa-phone" aria-hidden="true"></i>
+                            <span>{siteInfo.phone}</span>
                         </li>
                         <li>
                             <i className="fa-solid fa-envelope" aria-hidden="true"></i>{' '}
-                            hello@amberandoak.cafe
+                            <span>{siteInfo.email}</span>
                         </li>
                         <li>
-                            <i className="fa-solid fa-clock" aria-hidden="true"></i> Mon-Sun ·
-                            7.00 AM - 9.00 PM
+                            <i className="fa-solid fa-clock" aria-hidden="true"></i>
+                            <span>
+                                {siteInfo.hours.map((row, index) => (
+                                    <span key={row.days}>
+                                        {index > 0 && <br />}
+                                        {row.days}: {row.time}
+                                    </span>
+                                ))}
+                            </span>
                         </li>
                     </ul>
 

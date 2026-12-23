@@ -1,4 +1,5 @@
 import NewsletterForm from './NewsletterForm.jsx'
+import { siteInfo } from '../siteInfo.js'
 
 const quickLinks = [
     { id: 'home', label: 'Home' },
@@ -6,12 +7,6 @@ const quickLinks = [
     { id: 'about', label: 'About' },
     { id: 'gallery', label: 'Gallery' },
     { id: 'contact', label: 'Contact' },
-]
-
-const hours = [
-    'Mon - Fri: 7:00 AM - 9:00 PM',
-    'Saturday: 8:00 AM - 10:00 PM',
-    'Sunday: 8:00 AM - 6:00 PM',
 ]
 
 // href="#" are placeholders: put your real page addresses here.
@@ -65,8 +60,8 @@ function Footer() {
                 <div className="footer-col">
                     <h3>Opening Hours</h3>
                     <ul>
-                        {hours.map((line) => (
-                            <li key={line}>{line}</li>
+                        {siteInfo.hours.map((row) => (
+                            <li key={row.days}>{row.days}: {row.time}</li>
                         ))}
                     </ul>
                 </div>
