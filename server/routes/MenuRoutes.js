@@ -1,18 +1,19 @@
-// MENU ROUTES
-// Everything about reading and creating menu items lives here, kept separate from server.js so that file doesn't turn into a dumping ground as we add reservations, contact messages, etc.
+//  MENU ROUTES
+// Read-only on purpose. There is no POST route: it would let anyone on the internet add items to your live menu. 
 
-const express = require('express');
-const router = express.Router();
-const MenuItem = require('../models/MenuItem');
+const express = require('express')
+const router = express.Router()
+const MenuItem = require('../models/MenuItem')
+const sendError = require('../utils/sendError')
 
 // GET /api/menu — return every menu item in the database
 router.get('/', async (req, res) => {
   try {
-    const items = await MenuItem.find();
-    res.json(items);
+    const items = await MenuItem.find()
+    res.json(items)
   } catch (error) {
-    res.status(500).json({ error: error.message });
+    sendError(res, error, 'loading the menu')
   }
-});
+})
 
-module.exports = router;
+module.exports = router
